@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rising Waters - Meteor Forecast Input</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo" id="logo">
+                <i class="fa-solid fa-water"></i> Floods Prediction
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" id="nav-home">Home</a></li>
+                <li><a href="/predict" class="active" id="nav-predict">Predict Floods</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container animate-fade-in">
+        
+        <!-- Form Card -->
+        <div class="form-card">
+            
+            <div class="form-header">
+                <h2>Predict Flood Risk</h2>
+                <p>Input the meteorological and seasonal parameters to evaluate flood probability.</p>
+            </div>
+            
+            <!-- Error Banner -->
+            {% if error_msg %}
+            <div class="alert-error" id="alert-error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>{{ error_msg }}</span>
+            </div>
+            {% endif %}
+            
+            <form action="/predict" method="POST" id="predict-form">
+                <div class="form-grid">
+                    
+                    <!-- Parameter 1: Cloud Cover -->
+                    <div class="form-group">
+                        <label for="cloud_cover">
+                            Cloud Cover
+                            <span class="unit">(%)</span>
+                        </label>
+                        <input type="number" step="any" name="cloud_cover" id="cloud_cover" placeholder="e.g. 40" required min="0" max="100">
+                    </div>
+                    
+                    <!-- Parameter 2: Annual Rain Fall -->
+                    <div class="form-group">
+                        <label for="annual_rainfall">
+                            Annual Rain Fall
+                            <span class="unit">(mm)</span>
+                        </label>
+                        <input type="number" step="any" name="annual_rainfall" id="annual_rainfall" placeholder="e.g. 3326.6" required min="0">
+                    </div>
+                    
+                    <!-- Parameter 3: Jan-Feb Rainfall -->
+                    <div class="form-group">
+                        <label for="jan_feb">
+                            Jan-Feb Rainfall
+                            <span class="unit">(mm)</span>
+                        </label>
+                        <input type="number" step="any" name="jan_feb" id="jan_feb" placeholder="e.g. 9.3" required min="0">
+                    </div>
+                    
+                    <!-- Parameter 4: March-May Rainfall -->
+                    <div class="form-group">
+                        <label for="mar_may">
+                            March-May Rainfall
+                            <span class="unit">(mm)</span>
+                        </label>
+                        <input type="number" step="any" name="mar_may" id="mar_may" placeholder="e.g. 275.7" required min="0">
+                    </div>
+                    
+                    <!-- Parameter 5: June-September Rainfall -->
+                    <div class="form-group full-width">
+                        <label for="jun_sep">
+                            June-September
+                            <span class="unit">(mm)</span>
+                        </label>
+                        <input type="number" step="any" name="jun_sep" id="jun_sep" placeholder="e.g. 2403.4" required min="0">
+                    </div>
+                    
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="btn-submit">
+                    <i class="fa-solid fa-bolt"></i> Predict
+                </button>
+            </form>
+            
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Rising Waters - Flood Prediction System. Developed for Meteorologists & Disaster Management Authorities.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
